@@ -1,3 +1,5 @@
+using Messaging.Shared.Executor;
+
 namespace Messaging.Shared.Messaging;
 
 public static class Extensions
@@ -10,7 +12,11 @@ public static class Extensions
            .AddClasses(c => c.AssignableTo(typeof(IMessageHandler<>)))
            .AsImplementedInterfaces()
            .WithTransientLifetime());
-           
+
+        services.AddScoped<IMessageExecutor, MessageExecutor>();
+
+        services.TryDecorate(typeof(IMessageHandler<>), typeof(MessageHandlerExecutorDecorator<>));
+
         return services;
     }
 }

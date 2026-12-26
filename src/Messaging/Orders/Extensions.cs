@@ -1,3 +1,4 @@
+using Messaging.Orders.Logging;
 using Messaging.Shared.Messaging;
 using Messaging.Shared.RabbitMQ;
 using Messaging.Shared.Serialization;
@@ -12,6 +13,9 @@ public static class Extensions
         await services.AddRabbitMQAsync();
         services.AddMessaging();
         services.AddHostedService<OrdersConsumerService>();
+
+        services.TryDecorate(typeof(IMessageHandler<>), typeof(LoggingDecorator<>));
+
         return services;
     }
 }
