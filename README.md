@@ -18,3 +18,9 @@ Start web app:
 cd src/Messaging
 dotnet run
 ```
+
+Test:
+
+<img width="591" height="548" alt="publish" src="./docs/assets/publish.png" />
+
+<img width="844" height="68" alt="logs" src="./docs/assets/logs.png" />

@@ -1,4 +1,6 @@
 using Messaging.Orders.Logging;
+using Messaging.Orders.Messaging.Consuming.OrderPlaced;
+using Messaging.Shared.Executor;
 using Messaging.Shared.Messaging;
 using Messaging.Shared.RabbitMQ;
 using Messaging.Shared.Serialization;
@@ -14,7 +16,9 @@ public static class Extensions
         services.AddMessaging();
         services.AddHostedService<OrdersConsumerService>();
 
-        services.TryDecorate(typeof(IMessageHandler<>), typeof(LoggingDecorator<>));
+        services.AddTransient<IMessageExecutionStep>((svc) => new LoggingStep("1"));
+        services.AddTransient<IMessageExecutionStep>((svc) => new LoggingStep("2"));
+        services.Decorate<IMessageHandler<OrderPlaced>, LoggingDecorator<OrderPlaced>>();
 
         return services;
     }
